@@ -23,6 +23,18 @@ DEFAULT = {
     "weekly_alert_pct": 80,
     "window_limit_usd": 0,          # 0 = not configured; only used if claude_session is empty
     "weekly_limit_usd": 0,          # 0 = not configured; only used if claude_session is empty
+    # ── Daily-usage alerting (opt-in per instance) ───────────────────────────
+    # When enabled, raises an instar Attention item the first time today's usage
+    # (the weekly % minus its value at local midnight) crosses daily_alert_pct,
+    # then again at each daily_alert_step above it. Each threshold fires once per
+    # local day; a normal day (under the first threshold) is completely silent.
+    # Delivery is POST /attention on the local instar server, which reaches
+    # Telegram via the lifeline (works even when the server runs --no-telegram).
+    "daily_alert_enabled": False,
+    "daily_alert_pct": 20,          # first alert threshold (% of weekly used today)
+    "daily_alert_step": 5,          # re-alert at each +N% above the first threshold
+    "instar_server": "http://localhost:4040",  # local instar server (relays to Telegram)
+    "instar_token": "",             # that server's auth token (blank = alerting off)
     # Paste your claude.ai sessionKey cookie here for real % from the API.
     # Leave blank to auto-read from Chrome (works when Chrome is closed).
     "claude_session": "",

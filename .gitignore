@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 *.pyo
 .env
+.instar/
+alert_state_*.json
+alerts.log
